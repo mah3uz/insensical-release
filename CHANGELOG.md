@@ -5,6 +5,109 @@ its release notes.
 
 ## Unreleased
 
+## 0.10.0 - 2026-12-08 18:32 +06:00
+
+### New
+
+- When an agent can't go on, you're told once, and a quiet line says which and why until "It works again".
+- `isc ls` says what has stopped a whole agent, such as a usage limit.
+- After a restart, Vim, Neovim, tmux, Claude Code, Codex and Copilot start again by themselves.
+- `isc rule` makes lasting rules: when a pane ends or waits, or at a time, notify, restart, run or tell.
+- `isc prompt "QUESTION" --option TEXT` lets a program ask you to pick or type an answer; it can't grant anything.
+- Resume rules in Settings say which other commands start again, wait for you to Resume or Cancel, or are left.
+- "Always start this", or `isc resume PANE --always`, starts that exact command after every restart.
+- `isc restart PANE` runs a pane's command again; `--wait` waits for it and exits with its status.
+- `isc resume PANE` starts what waits in a pane; `--cancel` drops it and opens the shell.
+- `isc agent answer --if-question N` answers only the question you saw, and types nothing if it has changed.
+- `isc daemon start` also starts the daemon with your computer (on a Mac, at login); `isc daemon stop` ends both.
+- `isc host add` can also put `isc` on the machine and keep its daemon running, after one yes.
+- `isc host put --all` and `restart --all` update all your named machines; `isc host ls` shows which are behind.
+- `isc --host NAME forward PORT` opens another machine's port on this computer; "Forwarded ports" lists them.
+- Ctrl+click (Cmd on a Mac) a `localhost` address in another machine's pane to open it in your browser here.
+- `isc project open` takes `--here`, to add to the current project, and `-`, to read the file from standard input.
+- `isc do` prints the new panes it opened.
+- `isc capture --skip N` reads what is above the newest N lines of a pane.
+- Drop files on a pane or paste a picture to type their paths; for another machine, the files are sent there first.
+- `isc hub check` says how to fix a hub; `isc hub log` shows who paired, joined, left or was removed.
+- You're told once when a device pairs by a code or a link; the tray says so until you open a window.
+- `isc logs` shows what the daemon said, or the hub with `--hub`.
+
+### Improvements
+
+- pi is now told how to use insensical when a session starts.
+- On Linux, a question reaches your phone after 1 minute, not 2, when your screen is locked.
+- On Wayland, news can reach your phone sooner when you've left the computer for 3 minutes.
+- A finish is told where you last used insensical; `notify-url` and `notify-command` go with the phone's turn.
+- Your phone is told only what still stands after 1 to 5 minutes, and only an agent's newest question.
+- Muting a pane or a kind ends its waiting news; `isc notify` still reaches your phone after its pane closes.
+- A failure in a pane you're watching still reaches your phone if you leave without seeing it.
+- Clicking or closing a desktop notification counts as seen; one the desktop can't show goes to your phone at once.
+- Your phone gets one notification per computer, 5 minutes apart unless it's a question, retried while it matters.
+- A long question from a program shows "↓ more", and you can allow it only once you've seen its end.
+- Devices not used for 60 days are marked on the Hub page, in the window and in `isc hub device ls`.
+- `isc hub status` says if the hub and daemon can't work together; `isc hub machine ls` shows machines behind.
+- The phone page connects again by itself once a machine on another version is updated.
+- Removed: `isc list` (use `ls`), `tab new` (`run`) and `agent start --tab` (`agent start`).
+- Removed: `isc integrate cursor-agent` (use `cursor`) and `project icon --color` (`--colour`).
+- **Scripts:** `isc events` has a new format, with filters, `--now`, `--after`, `--count` and `--keep`.
+- **Scripts:** `isc ls --json` is flat lists with a `cursor` for `events --after`; `isc api '"State"'` has the model.
+- **Scripts:** what opens a pane or project gives its ids and a `cursor` with `--json`, for `events --after`.
+- **Scripts:** `ask`, `capture`, `upload`, `status explain`, `close --opened` and all of `isc agent` take `--json`.
+- **Scripts:** errors give their kind and a command to try, and with `--json` they're one JSON line.
+- **Scripts:** exit codes are now the same for every command: see `isc --help`.
+- **Scripts:** `isc run --wait --json` exits with 0 and gives the program's status as `exit_code`, not `status`.
+- `isc agent start`, `tell` and `answer` take `--wait`, which gives the reply to that message.
+- `isc wait` takes several panes (`--any`, `--all`); `isc run` and `split` can wait for an address, a line or quiet.
+- `isc ls --json` takes filters, and `--state` takes several states.
+- `isc send --enter` presses Enter, and `isc run --reuse NAME` reuses a finished pane.
+- `--grep` searches all of a command's output that its pane still holds, not only the last 4 KB.
+- New names can't be only digits or begin with `pane:`, `tab:` or `project:`.
+- What an agent opens no longer takes your keyboard; `--front` and `--background` choose either way.
+- A pane says if its directory is gone or a signal ended its program (`isc run --wait`: 128 plus the signal).
+- The phone page's keys have `Return` and `Shift` in place of `~`, `|` and `-`.
+
+### Bug fixes
+
+- A phone is no longer told again of a notice that was already sent when a newer one is seen.
+- When you update, notices waiting for their time are no longer sent early, and those standing don't vanish.
+- A program's question shows Allow in red and Deny plain; a button not ready yet stays readable in light mode.
+- Panes no longer stack an empty prompt and a divider at every restart.
+- `send-keys` and `isc upload` no longer type into a command from before the daemon stopped that waits at the prompt.
+- **Security:** `isc hub rekey` now replaces the hub's own key too. If you ran it because someone may have your `hub` folder, run it again and follow the manual's "If a device or computer is lost".
+- Security: after you change a machine's `ssh` address, what you type can't go to the old one.
+- Security: links in other machines' panes are checked more strictly.
+- Security: a machine's own version can't send control codes to your terminal in `isc host put` and `check`.
+- Security: a pairing code with no end and no limit on uses is refused unless it may only look.
+- Security: programs in other panes can't close, clear or put to sleep a pane that keeps agents out.
+- Security: an agent no longer gets a notification that has anything in it of a pane it's kept out of.
+- Security: keeping agents out stops their earlier reads, and waits up to 2 seconds for what they typed or closed.
+- A restored or woken pane keeps its earlier text if your `shell` can't start and another shell opens instead.
+- A restored or woken pane whose directory can't be entered opens in the next one, and says why.
+- If a restored or woken pane's earlier text can't be read, the pane says why and where the file is kept.
+- Updating, closing or waking as a project goes to sleep no longer loses panes or brings closed ones back.
+- Waking or closing a project during an update no longer loses its panes: you're told to try again.
+- `isc agent wait` and `isc agent reply` always give the reply of the turn that just ended, if it gave one.
+- `isc wait` sees a state that lasts only a moment, and gives the exit status of a pane that closes at once.
+- `isc ask` gives each command's own exit status, or says why it can't, and shows the end of very long output.
+- `isc ask` no longer waits for ever after `exit` in a nested shell.
+- On a Mac, a shell started with an option like fish's `--features NAME` is no longer taken for a script.
+- `isc ask` and `isc send` never add to what's already at a prompt, and `isc ask` never types while a command runs.
+- In bash, starship no longer hides failed commands. Put `isc shell-integration` last in `~/.bashrc`.
+- `isc wait` and `isc ask` end as soon as their pane closes, and `isc wait --output` finds lines far back.
+- `isc wait --address` never gives a stopped server's address, at a shell that marks its commands.
+- `isc send`, `key` and `wait` fail if the pane isn't there; `isc key` presses nothing if a key is unknown.
+- A missing `--cwd` directory fails, and a program that can't be started is named.
+- Commands that only look, and `isc kill-server`, no longer start a server.
+- `isc kill-server` no longer loses recent changes or brings back what you just closed, except shells left by `exit`.
+- Notifications from `isc notify` and programs are no longer lost when their pane changes or closes.
+- A question just after `isc send` or in an `isc notify`'s words, and a finish beside a subagent's failure, are told.
+- `isc capture --last` shows output after a cleared screen; `isc history` shows long commands in fish 4.
+- `isc host restart` and the window no longer say "Nothing is running there" when they don't know.
+- The phone page no longer says "the link is lost" when it connects again by itself.
+- The window no longer repeats in a notice what its Needs you panel lists.
+- On Linux, files and the settings file open in a pane when your default program, such as `nvim`, needs a terminal.
+- `isc host put` also works if another build of the same version there can't connect to this one.
+
 ## 0.9.1 - 2026-11-10 22:56 +06:00
 
 ### Improvements
